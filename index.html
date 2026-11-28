@@ -377,12 +377,9 @@ function disc(){ask('Disconnect cloud?','This phone will stop syncing. Data stay
 
 /* ---------- BACK BUTTON ---------- */
 /* Every tab / section change adds one browser history step, so Back retraces them one by one: ... > Home > Exit popup */
-let armed=false;
 const cur=()=>({t:T,seg:SEG});
 const nav=()=>history.pushState(cur(),'');
 function seg(s){if(s!==SEG){SEG=s;nav()}render()}
-function armH(){if(armed)return;armed=true;history.pushState(cur(),'')}
-['pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,armH,{capture:true}));
 history.replaceState({base:1},'');
 addEventListener('popstate',e=>{
  const st=e.state||{};
@@ -390,8 +387,7 @@ addEventListener('popstate',e=>{
  if($('#cf').style.display==='flex'||$('#ov').style.display==='flex'){
   history.pushState(cur(),'');
   if($('#cf').style.display==='flex'){if(syAsk)cres(0);else cfNo()}else closeModal();return}
- if(st.base){T='home';render();
-  ask('Exit HR FITNESS?','Do you want to close the app?','Exit',()=>{try{window.close()}catch(x){}setTimeout(()=>{if(!document.hidden)toast('Swipe back once more to close the app')},500)},{no:'Stay',onNo:()=>history.pushState(cur(),'')});return}
+ if(st.base){T='home';scrollTo(0,0);render();return}
  if(st.t){T=st.t;if(st.seg)SEG=st.seg;scrollTo(0,0);render();return}
  history.pushState(cur(),'')});
 setInterval(()=>{if(!document.hidden)sync()},20000);
