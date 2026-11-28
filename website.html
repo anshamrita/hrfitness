@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR FITNESS - Premium Gym</title>
+<meta name="description" content="Premium gym with expert trainers, modern equipment and a FREE trial. Book on WhatsApp.">
+<meta name="theme-color" content="#E50914">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--r:#E50914;--r2:#ff3340;--bg:#0b0b0b;--c:#151515;--m:#b0b0b0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:#fff;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Oswald,'Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0;line-height:1.1}
+a{color:inherit}.wrap{max-width:1180px;margin:auto}
+section{padding:96px 20px;position:relative}
+.ph{background:linear-gradient(180deg,rgba(11,11,11,.55),rgba(11,11,11,.88)),var(--img,none),radial-gradient(circle at 20% 10%,#5a0309 0,transparent 55%),repeating-linear-gradient(135deg,#161616 0 14px,#121212 14px 28px);background-size:cover;background-position:center}
+.ph.lite{background:linear-gradient(180deg,rgba(11,11,11,.15),rgba(11,11,11,.8)),var(--img,none),radial-gradient(circle at 30% 20%,#5a0309 0,transparent 60%),repeating-linear-gradient(135deg,#1b1b1b 0 14px,#141414 14px 28px);background-size:cover;background-position:center}
+@media(min-width:900px){.fx{background-attachment:scroll,fixed,scroll,scroll}}
+.kicker{color:var(--r2);font-weight:600;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+h2{font-size:clamp(32px,5vw,54px);margin:8px 0 14px}.sub{color:var(--m);max-width:620px;margin:0 0 44px}
+.c{text-align:center}.c .sub{margin-left:auto;margin-right:auto}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--r),#b1060f);color:#fff;border:0;border-radius:50px;padding:15px 34px;font:600 15px Poppins,sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 30px rgba(229,9,20,.4);transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(229,9,20,.6)}
+.btn.o{background:rgba(255,255,255,.06);border:2px solid #fff;box-shadow:none;backdrop-filter:blur(6px)}.btn.s{padding:10px 22px;font-size:13px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px 20px;transition:.3s}
+nav.sc{background:rgba(8,8,8,.88);backdrop-filter:blur(12px);box-shadow:0 2px 20px #000a;padding:10px 20px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:26px;font-weight:700}.logo b{color:var(--r)}
+.links{display:flex;gap:26px;align-items:center}.links a{text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}.links a:hover{color:var(--r2);opacity:1}
+.bg{display:none;background:none;border:0;color:#fff;font-size:30px}
+@media(max-width:900px){.bg{display:block}.links{position:fixed;inset:0 0 0 30%;background:rgba(8,8,8,.97);flex-direction:column;justify-content:center;gap:28px;transform:translateX(100%);transition:.35s}.links.on{transform:none}.links a{font-size:18px}}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero h1{font-size:clamp(46px,9vw,120px);font-weight:700}.hero h1 span{color:var(--r);text-shadow:0 0 40px rgba(229,9,20,.55)}
+.hero p{font-size:clamp(16px,2vw,20px);color:#ddd;max-width:560px;margin:20px 0 34px}.hero .b{display:flex;gap:14px;flex-wrap:wrap}
+.cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:3px;color:var(--m);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.tick{background:var(--r);overflow:hidden;white-space:nowrap;padding:14px 0}
+.tick div{display:inline-block;animation:mq 28s linear infinite;font:700 22px Oswald,sans-serif;letter-spacing:3px;text-transform:uppercase}.tick span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:900px){.two{grid-template-columns:1fr;gap:36px}}
+.pic{aspect-ratio:4/5;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px #2a2a2a;position:relative}
+.pic:after{content:'';position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--r);border-radius:22px;z-index:-1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.stats div{background:var(--c);border:1px solid #2a2a2a;border-radius:16px;padding:18px;text-align:center}.stats b{display:block;font:700 38px Oswald,sans-serif;color:var(--r2)}.stats small{color:var(--m)}
+.grid{display:grid;gap:22px}.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--c);border:1px solid #262626;border-radius:20px;padding:28px;transition:.3s}.card:hover{transform:translateY(-8px);border-color:var(--r);box-shadow:0 18px 40px rgba(229,9,20,.18)}
+.card .i{font-size:36px;margin-bottom:8px}.card h3{font-size:22px;margin-bottom:8px}.card p{color:var(--m);margin:0}
+.prog{min-height:330px;border-radius:22px;display:flex;align-items:flex-end;padding:26px;overflow:hidden;position:relative;transition:.35s;border:1px solid #262626}.prog:hover{transform:translateY(-8px);border-color:var(--r)}
+.prog h3{font-size:28px}.prog p{margin:6px 0 0;color:#ddd;font-size:14px}
+.tr{text-align:center}.tr .ph{aspect-ratio:3/4;border-radius:22px;border:1px solid #2a2a2a;margin-bottom:16px;transition:.35s}.tr:hover .ph{border-color:var(--r);transform:scale(1.03)}
+.tr h3{font-size:24px}.tr small{color:var(--r2);font-weight:600;letter-spacing:1px}.tr p{color:var(--m);margin:4px 0 0;font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px}
+.tile{border-radius:18px;overflow:hidden;cursor:pointer;position:relative}.tile .ph{position:absolute;inset:0;transition:.6s}.tile:hover .ph{transform:scale(1.12)}
+.tile:nth-child(1){grid-column:span 2;grid-row:span 2}.tile:nth-child(4){grid-column:span 2}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}.tile:nth-child(1){grid-row:span 1}}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.94) center/contain no-repeat;display:none;cursor:zoom-out}
+.plans{align-items:stretch}.plan{text-align:center;background:rgba(255,255,255,.06);backdrop-filter:blur(14px);position:relative}.plan.hot{border-color:var(--r);background:rgba(229,9,20,.14);transform:scale(1.05)}
+.plan .pr{font:700 52px Oswald,sans-serif;color:#fff;margin:10px 0 0}.plan .pr small{font-size:20px;color:var(--r2)}.plan .d{color:var(--m);margin-bottom:20px}
+.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--r);padding:4px 16px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:2px;white-space:nowrap}
+.rev{max-width:760px;margin:auto;position:relative;min-height:200px}.rev>div{position:absolute;inset:0;opacity:0;transition:.7s;text-align:center}.rev>div.on{opacity:1;position:relative}
+.rev q{font-size:clamp(18px,2.4vw,26px);display:block;font-style:italic}.rev b{display:block;margin-top:18px;color:var(--r2);letter-spacing:2px;text-transform:uppercase}
+.form{background:rgba(15,15,15,.72);backdrop-filter:blur(16px);border:1px solid #333;border-radius:26px;padding:36px;display:grid;gap:12px}
+input,select{width:100%;background:rgba(255,255,255,.08);border:1px solid #3a3a3a;color:#fff;border-radius:12px;padding:15px;font:16px Poppins,sans-serif}select option{color:#000}
+.hp{position:absolute;left:-9999px}#note{min-height:24px;font-weight:600}
+details{background:var(--c);border:1px solid #262626;border-radius:14px;padding:18px 22px;margin-bottom:12px}summary{cursor:pointer;font-weight:600}details p{color:var(--m);margin:10px 0 0}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2a2a2a}
+footer{background:#050505;text-align:center;padding:50px 20px 110px;color:var(--m);font-size:14px}footer a{color:#fff}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25D366;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:50px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top" id="logo"></a><button class="bg" onclick="tog()">☰</button>
+<div class="links" id="links" onclick="if(event.target.tagName==='A')tog(1)"><a href="#about">About</a><a href="#programs">Programs</a><a href="#trainers">Trainers</a><a href="#gallery">Gallery</a><a href="#plans">Plans</a><a href="#contact">Contact</a><a class="btn s" href="#trial">Free Trial</a></div></div></nav>
+
+<header class="hero ph fx" id="top"><div class="wrap rv"><div class="kicker" id="kick"></div><h1 id="h1"></h1><p id="tag"></p>
+<div class="b"><a class="btn" href="#trial">Book FREE Trial</a><a class="btn o" href="#plans">View Plans</a></div></div><div class="cue">SCROLL ↓</div></header>
+<div class="tick"><div id="tk"></div></div>
+
+<section id="about"><div class="wrap two"><div class="pic ph lite rv" id="aboutImg"></div><div class="rv"><div class="kicker">Welcome</div><h2 id="abH"></h2><p id="abP" class="sub" style="margin-bottom:0"></p><div class="stats" id="stats"></div><p style="margin-top:30px"><a class="btn" href="#trial">Start Today</a></p></div></div></section>
+
+<section class="ph fx" id="why"><div class="wrap c"><div class="kicker">Facilities</div><h2>Everything you need</h2><p class="sub">Train in a clean, safe and powerful space built for results.</p><div class="grid g4" id="feat"></div></div></section>
+<section id="programs"><div class="wrap c"><div class="kicker">Programs</div><h2>Train your way</h2><p class="sub">Choose a program that fits your goal and level.</p><div class="grid g4" id="prog"></div></div></section>
+<section class="ph fx" id="trainers"><div class="wrap c"><div class="kicker">Our team</div><h2>Meet your trainers</h2><p class="sub">Certified, experienced and always ready to push you further.</p><div class="grid g3" id="tr"></div></div></section>
+<section id="gallery"><div class="wrap c"><div class="kicker">Inside the gym</div><h2>Feel the vibe</h2><p class="sub">Real equipment. Real energy. Take a look around.</p><div class="gal" id="gal"></div></div></section>
+<section class="ph fx" id="plans"><div class="wrap c"><div class="kicker">Membership</div><h2>Choose your plan</h2><p class="sub">Simple prices. No hidden charges.</p><div class="grid g4 plans" id="pl"></div></div></section>
+<section><div class="wrap c"><div class="kicker">Success stories</div><h2>What members say</h2><br><div class="rev" id="rev"></div></div></section>
+<section class="ph fx" id="trial"><div class="wrap two"><div class="rv"><div class="kicker">Limited slots</div><h2>Your first session is on us</h2><p class="sub" style="margin-bottom:0">Fill the form and we will confirm your FREE trial on WhatsApp within minutes.</p></div>
+<form class="form rv" onsubmit="send(event)"><input name="nm" placeholder="Your name" autocomplete="name"><input name="ph" type="tel" placeholder="Your WhatsApp number" autocomplete="tel">
+<select name="goal"><option>Weight loss</option><option>Muscle gain</option><option>General fitness</option><option>Other</option></select><select name="tm"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+<input class="hp" name="hp" tabindex="-1" autocomplete="off"><button class="btn" type="submit">Book on WhatsApp</button><div id="note"></div></form></div></section>
+<section><div class="wrap two"><div class="rv"><div class="kicker">Questions</div><h2>FAQ</h2><br><div id="faq"></div></div>
+<div class="rv" id="contact"><div class="kicker">Visit us</div><h2>Find the gym</h2><p class="sub" id="addr" style="margin-bottom:20px"></p><div id="hours"></div><p><a class="btn o s" id="map" target="_blank" rel="noopener">Open in Maps</a></p></div></div></section>
+<footer><div class="logo" id="flogo" style="font-size:30px;color:#fff"></div><p id="foot"></p></footer>
+<a class="wa" id="wa" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+<div id="lb" onclick="this.style.display='none'"></div>
+
+<script>
+/* ======== EDIT ONLY THIS BLOCK (text + photo file names) ======== */
+const CFG={
+ name:'HR FITNESS',
+ tagline:'Build strength. Burn fat. Boost your confidence with expert trainers and a powerful environment.',
+ whatsapp:'919876543210',            /* owner WhatsApp: country code + number, no + or spaces */
+ phoneShow:'+91 98765 43210',
+ address:'Your gym address, City',
+ hours:[['Monday - Saturday','5:30 AM - 10:00 PM'],['Sunday','6:00 AM - 12:00 PM']],
+ ticker:['Strength','Cardio','Weight loss','Muscle gain','Yoga','Zumba','Personal training'],
+ aboutTitle:'More than a gym. A family.',
+ aboutText:'We built this place for people who want real results. Modern machines, a clean and motivating space, and trainers who care about your progress from day one. Whether you are a beginner or an athlete, you will feel at home here.',
+ stats:[[500,'Happy members','+'],[5,'Expert trainers',''],[8,'Years of trust','+']],
+ features:[['🏋️','Modern equipment','Strength machines, free weights and cardio zone.'],['❄️','Air-conditioned floor','Train in comfort all year.'],['🥗','Diet guidance','Simple plans for your goal.'],['🚿','Clean and safe','Lockers, drinking water and hygiene first.']],
+ programs:[['Weight training','Build muscle and strength with guided plans.','p1.jpg'],['Cardio and fat loss','Burn fat with high-energy sessions.','p2.jpg'],['Yoga and flexibility','Move better, stress less.','p3.jpg'],['Personal training','One-to-one coaching for fast results.','p4.jpg']],
+ trainers:[['Head Trainer','Strength and conditioning','t1.jpg','10 years experience'],['Fitness Coach','Weight loss and cardio','t2.jpg','6 years experience'],['Yoga Instructor','Yoga and mobility','t3.jpg','5 years experience']],
+ plans:[['Monthly',1000,'1 month'],['Quarterly',2700,'3 months'],['Half-Yearly',5000,'6 months'],['Yearly',9000,'12 months']],
+ popular:'Quarterly',
+ reviews:[['Rahul S.','Lost 12 kg in 4 months. The trainers keep you motivated and the vibe here is amazing.'],['Priya M.','Clean gym, friendly staff and great equipment. Best decision I made this year.'],['Amit V.','Personal training here changed my routine. I feel stronger and more confident.']],
+ faq:[['Is the first trial really free?','Yes. Book a free session, visit the gym and meet our trainers. No payment needed.'],['Do I need experience?','Not at all. Our trainers guide beginners step by step.'],['Can I freeze or change my plan?','Please talk to us on WhatsApp. We will help you.'],['What should I bring?','Comfortable clothes, sports shoes, a towel and a water bottle.']],
+ img:{hero:'hero.jpg',about:'about.jpg',why:'why.jpg',trainers:'trainers.jpg',plans:'plans.jpg',trial:'cta.jpg'},
+ gallery:['g1.jpg','g2.jpg','g3.jpg','g4.jpg','g5.jpg','g6.jpg'],
+ leadUrl:'',   /* optional: Apps Script Web App URL (sends leads into the gym app) */
+ leadKey:''    /* optional: LEAD_KEY from Code.gs */
+};
+/* ================================================================= */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const im=s=>s?`style='--img:url("${esc(s)}")'`:'';
+let PLAN='';
+document.title=CFG.name+' - Premium Gym';
+const lg=esc(CFG.name).replace(/^(\S+)/,'<b>$1</b>');$('#logo').innerHTML=lg;$('#flogo').innerHTML=lg;
+$('#kick').textContent='Premium fitness club';$('#h1').innerHTML=esc(CFG.name).replace(/^(\S+)/,'<span>$1</span>')+'<br>Train. Transform.';$('#tag').textContent=CFG.tagline;
+$('#tk').innerHTML=[...CFG.ticker,...CFG.ticker,...CFG.ticker,...CFG.ticker].map(t=>`<span>${esc(t)} ✦</span>`).join('');
+$('#abH').textContent=CFG.aboutTitle;$('#abP').textContent=CFG.aboutText;
+$('#stats').innerHTML=CFG.stats.map(s=>`<div><b data-n="${s[0]}" data-s="${s[2]}">0</b><small>${esc(s[1])}</small></div>`).join('');
+[['hero','#top'],['about','#aboutImg'],['why','#why'],['trainers','#trainers'],['plans','#plans'],['trial','#trial']].forEach(a=>{const e=$(a[1]);if(e&&CFG.img[a[0]])e.style.setProperty('--img',`url("${CFG.img[a[0]]}")`)});
+$('#feat').innerHTML=CFG.features.map(f=>`<div class="card rv"><div class="i">${f[0]}</div><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></div>`).join('');
+$('#prog').innerHTML=CFG.programs.map(p=>`<div class="prog ph lite rv" ${im(p[2])}><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div></div>`).join('');
+$('#tr').innerHTML=CFG.trainers.map(t=>`<div class="tr rv"><div class="ph lite" ${im(t[2])}></div><h3>${esc(t[0])}</h3><small>${esc(t[1])}</small><p>${esc(t[3])}</p></div>`).join('');
+$('#gal').innerHTML=CFG.gallery.map(g=>`<div class="tile rv" onclick="lb('${esc(g)}')"><div class="ph lite" ${im(g)}></div></div>`).join('');
+$('#pl').innerHTML=CFG.plans.map(p=>`<div class="card plan rv ${p[0]===CFG.popular?'hot':''}">${p[0]===CFG.popular?'<div class="tag">MOST POPULAR</div>':''}<h3>${esc(p[0])}</h3><div class="pr"><small>₹</small>${Number(p[1]).toLocaleString('en-IN')}</div><div class="d">${esc(p[2])}</div><a class="btn s" href="#trial" onclick="PLAN='${esc(p[0])}'">Join now</a></div>`).join('');
+$('#rev').innerHTML=CFG.reviews.map((r,i)=>`<div class="${i?'':'on'}"><q>${esc(r[1])}</q><b>${esc(r[0])}</b></div>`).join('');
+$('#faq').innerHTML=CFG.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+$('#addr').textContent=CFG.address;$('#hours').innerHTML=CFG.hours.map(h=>`<div class="row"><span>${esc(h[0])}</span><b>${esc(h[1])}</b></div>`).join('');
+$('#map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CFG.address);
+$('#foot').innerHTML='© '+new Date().getFullYear()+' '+esc(CFG.name)+' · Call <a href="tel:+'+CFG.whatsapp+'">'+esc(CFG.phoneShow)+'</a>';
+$('#wa').href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent('Hello '+CFG.name+', I want to know about your gym plans.');
+function tog(c){$('#links').classList.toggle('on',c?false:undefined)}
+function lb(g){const e=$('#lb');e.style.backgroundImage=`url("${g}")`;e.style.display='block'}
+addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll&&e.target.querySelectorAll('[data-n]').forEach(cnt)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+function cnt(el){const n=+el.dataset.n,s=el.dataset.s||'';let t0=null;const f=t=>{t0=t0||t;const p=Math.min((t-t0)/1600,1);el.textContent=Math.round(n*p)+(p===1?s:'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+let ri=0;const rv=[...document.querySelectorAll('#rev>div')];setInterval(()=>{if(rv.length<2)return;rv[ri].classList.remove('on');ri=(ri+1)%rv.length;rv[ri].classList.add('on')},5000);
+async function send(e){
+ e.preventDefault();const f=e.target;if(f.hp.value)return;
+ const n=f.nm.value.trim(),p=f.ph.value.trim(),dg=p.replace(/\D/g,'');
+ if(!n||dg.length<7||dg.length>15){$('#note').style.color='#ff6b72';$('#note').textContent='Please enter your name and a valid phone number.';return}
+ const note='Goal: '+f.goal.value+' | Time: '+f.tm.value+(PLAN?' | Plan: '+PLAN:'');
+ const text='Hello '+CFG.name+', I want to book a FREE trial.\nName: '+n+'\nPhone: '+p+'\n'+note;
+ $('#note').style.color='#2ecc71';$('#note').textContent='Thank you! Opening WhatsApp...';
+ if(CFG.leadUrl){try{await Promise.race([fetch(CFG.leadUrl,{method:'POST',body:JSON.stringify({action:'lead',key:CFG.leadKey,lead:{name:n,phone:p,notes:note}})}),new Promise(r=>setTimeout(r,2500))])}catch(x){}}
+ location.href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(text);
+}
+</script>
+</body>
+</html>
