@@ -43,6 +43,9 @@ small,.mut{color:var(--m)}h3{margin:16px 0 8px}
 .sheet h3{margin-top:0}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:24px;font-size:14px;z-index:30;display:none;max-width:90%;text-align:center}
 .empty{text-align:center;color:var(--m);padding:26px 0}
+#lock{position:fixed;inset:0;background:#101010;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.dots{display:flex;gap:14px;margin:6px 0}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--r)}.dots i.f{background:var(--r)}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px;margin-top:10px}.pad button{height:64px;border-radius:50%;border:1px solid #333;background:var(--c);color:#fff;font-size:24px}
 </style>
 </head>
 <body>
@@ -58,6 +61,7 @@ small,.mut{color:var(--m)}h3{margin:16px 0 8px}
 </nav>
 <div id="ov" onclick="if(event.target===this)closeModal()"></div>
 <div id="toast"></div>
+<div id="lock"></div>
 <script>
 const KEY='hrfit_v1',$=s=>document.querySelector(s);
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -273,13 +277,39 @@ function clearAll(){if(!confirm('Delete ALL members, payments and attendance?\nT
 function vSet(){return `<div class="card"><b>WhatsApp reminder</b><br><label>Country code (India = 91)</label><input id="s_c" class="in" type="tel" value="${esc(S.cc)}">
  <label>Message ({name}, {fee}, {due} are filled automatically)</label><textarea id="s_m" class="in">${esc(S.msg)}</textarea>
  <button class="btn w" onclick="saveSet()">Save Settings</button><button class="btn o w" onclick="$('#s_m').value=DMSG">Use default message</button></div>
+ <div class="card"><b>Admin PIN</b><p class="mut">Only the owner with the PIN can open this app.</p><button class="btn w" onclick="showLock('old',true)">Change PIN</button><button class="btn o w" onclick="showLock('enter',false)">Lock now</button></div>
  <div class="card"><b>Install app</b><p class="mut">Add HR FITNESS to your home screen.</p><button class="btn w" onclick="inst()">Install App</button></div>`}
 function saveSet(){const c=val('s_c').replace(/\D/g,''),m=val('s_m');if(!c)return toast('Enter country code');if(!m)return toast('Message cannot be empty');S.cc=c;S.msg=m;if(save())toast('Settings saved')}
 function inst(){if(DP){DP.prompt();DP=null}else toast('Chrome menu (⋮) > Install app / Add to Home screen')}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});
 window.addEventListener('error',()=>toast('Something went wrong. Please try again.'));
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* ---------- ADMIN PIN ---------- */
+const PK='hrfit_pin';
+let LK={mode:'enter',buf:'',first:'',cancel:false};
+const getPin=()=>{try{return localStorage.getItem(PK)}catch(e){return null}};
+async function hp(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hrfit'+p));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+btoa('hrfit'+p)}}
+function showLock(mode,cancel){if(mode!=='create'&&!getPin())mode='create';LK={mode,buf:'',first:'',cancel:!!cancel};$('#lock').style.display='flex';drawLock()}
+function drawLock(msg){
+ const t={enter:'Enter PIN',create:'Create 4-digit PIN',confirm:'Confirm PIN',old:'Enter current PIN'}[LK.mode];
+ $('#lock').innerHTML=`<div class="logo" style="font-size:28px"><b>HR</b> FITNESS</div><h3>${t}</h3><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<LK.buf.length?'f':''}"></i>`).join('')}</div>
+ <div style="color:#ff6b72;min-height:22px">${msg||''}</div>
+ <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="kp('${n}')">${n}</button>`).join('')}<button onclick="kp('x')" style="font-size:14px">${LK.cancel?'Cancel':''}</button><button onclick="kp('0')">0</button><button onclick="kp('b')">⌫</button></div>
+ ${LK.mode==='enter'?'<p class="mut" style="font-size:12px;text-align:center;max-width:270px">Forgot PIN? Clear Chrome site data for this app. This erases data, so restore from your backup file.</p>':''}`}
+async function kp(k){
+ if(k==='x'){if(LK.cancel)$('#lock').style.display='none';return}
+ if(k==='b')LK.buf=LK.buf.slice(0,-1);else if(LK.buf.length<4)LK.buf+=k;
+ drawLock();if(LK.buf.length<4)return;
+ const b=LK.buf,h=await hp(b);LK.buf='';
+ if(LK.mode==='enter'||LK.mode==='old'){
+  if(h===getPin()){if(LK.mode==='enter')$('#lock').style.display='none';else{LK.mode='create';drawLock()}}
+  else drawLock('Wrong PIN')}
+ else if(LK.mode==='create'){LK.first=b;LK.mode='confirm';drawLock()}
+ else if(b===LK.first){try{localStorage.setItem(PK,h);$('#lock').style.display='none';toast('PIN saved')}catch(e){drawLock('Could not save PIN')}}
+ else{LK.mode='create';drawLock('PINs did not match. Try again')}
+}
 render();
+showLock(getPin()?'enter':'create',false);
 </script>
 </body>
 </html>
