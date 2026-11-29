@@ -33,7 +33,7 @@ nav button span{display:block;font-size:20px}nav button.on{color:var(--r)}
 textarea.in{min-height:90px}
 label{font-size:13px;color:var(--m)}
 .chk{display:flex;gap:8px;align-items:center;color:#fff;margin:6px 0 10px}.chk input{width:20px;height:20px;accent-color:var(--r)}
-.bd{font-size:12px;padding:3px 9px;border-radius:20px;font-weight:700}.bd.g{background:#12351f;color:var(--g)}.bd.p{background:#3a1012;color:#ff6b72}
+.bd{font-size:12px;padding:3px 9px;border-radius:20px;font-weight:700}.bd.g{background:#12351f;color:var(--g)}.bd.p{background:#3a1012;color:#ff6b72}.bd.w{background:#3a2c0a;color:var(--w)}.bd.x{background:#2a2a2a;color:var(--m)}
 small,.mut{color:var(--m)}h3{margin:16px 0 8px}
 .seg,.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
 .seg button,.chips button{flex:1;white-space:nowrap;background:var(--c);color:#fff;border:1px solid #333;border-radius:20px;padding:9px 12px;font-size:13px}
@@ -67,6 +67,8 @@ small,.mut{color:var(--m)}h3{margin:16px 0 8px}
 const KEY='hrfit_v1',$=s=>document.querySelector(s);
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const LST=['Needs Owner','New','Contacted','Trial Booked','Joined','Lost'],LSRC=['WhatsApp','Walk-in','Website','Instagram','Referral','Other'];
+const LMSG='Hello {name}, thanks for your interest in HR FITNESS! 💪 We would love to see you at the gym. Come for a free trial session. Reply here to book your slot.';
 const DMSG='Hello {name}, this is a friendly reminder from HR FITNESS. Your gym fee of {fee} was due on {due}. Please pay when you can. Thank you!';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -97,17 +99,20 @@ function demo(){
   Thursday:[E('Shoulder Press',4,10),E('Lateral Raise',3,15),E('Shrugs',3,12)],
   Friday:[E('Barbell Curl',4,10),E('Tricep Pushdown',4,12),E('Dips',3,10)],
   Saturday:[E('Treadmill (minutes)',1,20),E('Plank (seconds)',3,45),E('Crunches',3,20)],Sunday:[]};
- return{members,plans,payments,att,workout,cc:'91',msg:DMSG};
+ const leads=[{id:'l1',name:'Karan Malhotra',phone:'9812300001',source:'WhatsApp',status:'New',trial:'',notes:'Asked about monthly fees',created:r(-1)},
+  {id:'l2',name:'Pooja Nair',phone:'9812300002',source:'Instagram',status:'Trial Booked',trial:r(1),notes:'Wants weight loss plan',created:r(-2)},
+  {id:'l3',name:'Sameer Khan',phone:'9812300003',source:'Walk-in',status:'Contacted',trial:'',notes:'Will decide this week',created:r(-4)}];
+ return{members,plans,payments,att,workout,leads,cc:'91',msg:DMSG};
 }
 function valid(d){return d&&Array.isArray(d.members)&&Array.isArray(d.plans)&&Array.isArray(d.payments)&&d.att&&typeof d.att==='object'&&d.workout&&typeof d.workout==='object'}
-function fix(d){d.cc=d.cc||'91';d.msg=d.msg||DMSG;DAYS.forEach(x=>{if(!Array.isArray(d.workout[x]))d.workout[x]=[]});return d}
+function fix(d){d.leads=Array.isArray(d.leads)?d.leads:[];d.cc=d.cc||'91';d.msg=d.msg||DMSG;DAYS.forEach(x=>{if(!Array.isArray(d.workout[x]))d.workout[x]=[]});return d}
 function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(valid(d))return fix(d)}}catch(e){}return demo()}
 function save(quiet){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save. Phone storage may be full.');return false}
  if(!quiet&&SY.url){SY.dirty=true;sySave();syLater()}return true}
 
 const SK='hrfit_sync';
 let SY=(()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}})();
-let NAV=[],syBusy=false,syTimer=null,syAsk=false,syHold=0,syErr='',CG=null,CB=null,EXITING=false,CN=null;
+let NAV=[],MSEG='mem',LF='all',LEADFROM=null,syBusy=false,syTimer=null,syAsk=false,syHold=0,syErr='',CG=null,CB=null,EXITING=false,CN=null;
 let S=load(),T='home',FILT='all',SEG='plans',ATD=today(),DP=null;
 let DAY=DAYS[(new Date().getDay()+6)%7];
 save(true);
@@ -120,9 +125,9 @@ function render(){
  const y=scrollY;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===T));
  $('#title').textContent={home:'Dashboard',mem:'Members',fee:'Fees',att:'Attendance',more:'More'}[T];
- $('#fab').style.display=T==='mem'?'block':'none';
+ const fb=$('#fab');fb.style.display=T==='mem'?'block':'none';fb.textContent=MSEG==='lead'?'+ Add Lead':'+ Add Member';fb.onclick=MSEG==='lead'?()=>lform():()=>mform();
  try{$('main').innerHTML=({home:vHome,mem:vMem,fee:vFee,att:vAtt,more:vMore})[T]();}catch(e){$('main').innerHTML='<div class="empty">Something went wrong. Please open More > Backup and restore, or reset data.</div>';console.error(e)}
- if(T==='mem')mlist();
+ if(T==='mem'&&MSEG==='mem')mlist();
  scrollTo(0,y);
 }
 const getPlan=id=>S.plans.find(p=>p.id===id)||{name:'Unknown',months:1,fee:0};
@@ -138,6 +143,7 @@ function vHome(){
  const w=S.workout[DAYS[(new Date().getDay()+6)%7]]||[];
  return `<div class="grid">${st('Total Members',S.members.length)}${st('Active Members',S.members.length-pend.length,'Fees paid')}
  ${st('Fees Pending',pend.length,money(pend.reduce((a,m)=>a+Number(m.fee),0)))}${st("Today's Attendance",pa,'of '+S.members.length+' members')}
+ ${st('Needs Owner',S.leads.filter(l=>l.status==='Needs Owner').length,'customers waiting')}${st('Follow-ups Due',S.leads.filter(l=>l.fuDue).length,'tap WhatsApp')}${st('New Leads',S.leads.filter(l=>l.status==='New').length,'to contact')}${st('Trials Booked',S.leads.filter(l=>l.status==='Trial Booked').length,'upcoming')}
  ${st('Monthly Collection',money(coll),'This month','red')}</div>
  <h3>Fees to collect</h3>${pend.slice(0,5).map(m=>`<div class="card"><div class="row"><div><b>${esc(m.name)}</b><br><small>Due ${fd(m.due)} · ${money(m.fee)}</small></div>
  <button class="btn g s" onclick="wa('${m.id}')">WhatsApp</button></div></div>`).join('')||'<div class="empty">No pending fees 🎉</div>'}
@@ -145,7 +151,36 @@ function vHome(){
 }
 
 /* ---------- MEMBERS ---------- */
-function vMem(){return `<input id="q" class="in" placeholder="🔍 Search name or phone" oninput="mlist()"><div id="ml"></div>`}
+function vMem(){
+ const open=S.leads.filter(l=>l.status!=='Joined'&&l.status!=='Lost').length;
+ const ch=`<div class="seg">${[['mem','Members ('+S.members.length+')'],['lead','Leads ('+open+')']].map(x=>`<button class="${MSEG===x[0]?'on':''}" onclick="MSEG='${x[0]}';render()">${x[1]}</button>`).join('')}</div>`;
+ return ch+(MSEG==='lead'?vLeads():`<input id="q" class="in" placeholder="🔍 Search name or phone" oninput="mlist()"><div id="ml"></div>`)}
+/* ---------- LEADS ---------- */
+function vLeads(){
+ const l=S.leads.filter(x=>LF==='all'||x.status===LF).sort((a,b)=>b.created.localeCompare(a.created));
+ const cls=x=>x==='Joined'?'g':x==='Lost'?'x':x==='Needs Owner'?'p':'w';
+ return `<div class="chips">${['all'].concat(LST).map(f=>`<button class="${LF===f?'on':''}" onclick="LF='${f}';render()">${f==='all'?'All':f}</button>`).join('')}</div>`+
+ (l.map(x=>`<div class="card"><div class="row"><b>${esc(x.name)}</b><span class="bd ${cls(x.status)}">${x.status}</span></div>
+ <small>📞 ${esc(x.phone)} · ${esc(x.source)}${x.trial?'<br>Trial: '+fd(x.trial):''}${x.notes?'<br>'+esc(x.notes):''}${x.msg?'<br>💬 '+esc(x.msg):''}${x.fuDue?'<br><b style="color:#f5a623">⏰ Follow-up due</b>':''}</small>
+ <div class="btns"><button class="btn s" onclick="lform('${x.id}')">Edit</button><button class="btn g s" onclick="waL('${x.id}')">WhatsApp</button><a class="btn o s" style="text-decoration:none" href="tel:${esc(x.phone)}">Call</a>${x.status!=='Joined'?`<button class="btn o s" onclick="mform(null,'${x.id}')">Make Member</button>`:''}<button class="btn d s" onclick="delL('${x.id}')">Delete</button></div></div>`).join('')||'<div class="empty">No leads here</div>')}
+function lform(id){const l=id?S.leads.find(x=>x.id===id):null;if(id&&!l)return;
+ modal(`<h3>${l?'Edit':'Add'} Lead</h3><label>Name</label><input id="l_n" class="in" value="${esc(l&&l.name)}">
+ <label>Phone (WhatsApp)</label><input id="l_p" class="in" type="tel" value="${esc(l&&l.phone)}">
+ <label>Source</label><select id="l_s" class="in">${LSRC.map(x=>`<option ${l&&l.source===x?'selected':''}>${x}</option>`).join('')}</select>
+ <label>Status</label><select id="l_t" class="in">${LST.map(x=>`<option ${(l?l.status:'New')===x?'selected':''}>${x}</option>`).join('')}</select>
+ <label>Trial date (optional)</label><input id="l_d" class="in" type="date" value="${l?l.trial:''}">
+ <label>Notes</label><textarea id="l_o" class="in" style="min-height:70px">${esc(l&&l.notes)}</textarea>
+ <div class="btns"><button class="btn" onclick="saveL('${id||''}')">Save</button><button class="btn o" onclick="closeModal()">Cancel</button></div>`)}
+function saveL(id){const n=val('l_n'),p=val('l_p'),d=$('#l_d').value,dg=p.replace(/\D/g,'');
+ if(!n)return toast('Please enter the name');if(dg.length<7||dg.length>15)return toast('Enter a valid phone number');if(d&&!okDate(d))return toast('Select a valid trial date');
+ const o={name:n,phone:p,source:$('#l_s').value,status:$('#l_t').value,trial:d,notes:val('l_o')};
+ if(id)Object.assign(S.leads.find(x=>x.id===id),o);else S.leads.push(Object.assign({id:uid(),created:today()},o));
+ if(save()){closeModal();render();toast('Lead saved')}}
+function delL(id){const l=S.leads.find(x=>x.id===id);if(!l)return;ask('Delete lead?','Delete '+l.name+'?','Delete',()=>{S.leads=S.leads.filter(x=>x.id!==id);save();render()},{danger:1})}
+function waL(id){const l=S.leads.find(x=>x.id===id);if(!l)return;
+ let p=String(l.phone).replace(/\D/g,'').replace(/^0+/,'');if(p.length<=10)p=S.cc+p;
+ const w=window.open('https://wa.me/'+p+'?text='+encodeURIComponent(l.status==='Needs Owner'?'':LMSG.replace(/{name}/g,l.name)),'_blank');
+ if(!w)return toast('Could not open WhatsApp');let ch=false;if(l.status==='New'){l.status='Contacted';ch=true}if(l.fuDue){l.fuDue=false;ch=true}if(ch){save();render()}}
 function mlist(){
  const q=($('#q').value||'').toLowerCase().trim();
  const l=S.members.filter(m=>m.name.toLowerCase().includes(q)||String(m.phone).includes(q)).sort(byName);
@@ -153,13 +188,14 @@ function mlist(){
  <small>📞 ${esc(m.phone)}<br>Plan: ${esc(getPlan(m.pid).name)} · Fee: ${money(m.fee)}<br>Joined: ${fd(m.join)} · Due: ${fd(m.due)}</small>
  <div class="btns"><button class="btn s" onclick="mform('${m.id}')">Edit</button><button class="btn g s" onclick="wa('${m.id}')">WhatsApp</button><button class="btn d s" onclick="delM('${m.id}')">Delete</button></div></div>`).join('')||'<div class="empty">No members found</div>';
 }
-function mform(id){
+function mform(id,lead){
  if(!S.plans.length)return toast('Add a plan first (More > Plans)');
  const m=id?S.members.find(x=>x.id===id):null;if(id&&!m)return;
+ LEADFROM=lead||null;const L=lead?S.leads.find(x=>x.id===lead):null;
  const p0=m?getPlan(m.pid):S.plans[0],j=m?m.join:today();
  modal(`<h3>${m?'Edit':'Add'} Member</h3>
- <label>Name</label><input id="f_n" class="in" value="${esc(m&&m.name)}">
- <label>Phone (WhatsApp)</label><input id="f_p" class="in" type="tel" value="${esc(m&&m.phone)}">
+ <label>Name</label><input id="f_n" class="in" value="${esc(m?m.name:L&&L.name)}">
+ <label>Phone (WhatsApp)</label><input id="f_p" class="in" type="tel" value="${esc(m?m.phone:L&&L.phone)}">
  <label>Joining date</label><input id="f_j" class="in" type="date" value="${j}" onchange="auto()">
  <label>Plan</label><select id="f_pl" class="in" onchange="auto()">${S.plans.map(p=>`<option value="${p.id}" ${p.id===p0.id?'selected':''}>${esc(p.name)} - ${money(p.fee)}</option>`).join('')}</select>
  <label>Fee (Rs)</label><input id="f_f" class="in" type="number" inputmode="decimal" value="${m?m.fee:p0.fee}">
@@ -179,7 +215,7 @@ function saveM(id){
   S.payments.forEach(p=>{if(p.mid===id)p.name=n})}
  else{const m={id:uid(),name:n,phone:ph,join:j,pid,fee,due};
   if($('#f_paid').checked){if(fee>0)S.payments.push({id:uid(),mid:m.id,name:n,amt:fee,date:today()})}else m.due=j;
-  S.members.push(m)}
+  S.members.push(m);if(LEADFROM){const l=S.leads.find(x=>x.id===LEADFROM);if(l)l.status='Joined';LEADFROM=null}}
  if(save()){closeModal();render();toast('Member saved')}
 }
 function delM(id){const m=S.members.find(x=>x.id===id);if(!m)return;
