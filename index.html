@@ -69,6 +69,12 @@ const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunda
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const LST=['Needs Owner','New','Contacted','Trial Booked','Joined','Lost'],LSRC=['WhatsApp','Walk-in','Website','Instagram','Referral','Other'];
 const LMSG='Hello {name}, thanks for your interest in HR FITNESS! 💪 We would love to see you at the gym. Come for a free trial session. Reply here to book your slot.';
+const DEFOFF=[{title:'New Year offer',text:'Hi {name}! 🎉 Naye saal mein nayi fitness! {gym} mein New Year special: sabhi plans par discount. Aaj hi FREE trial book karein, bas reply karein TRIAL.'},
+ {title:'Summer special',text:'Hi {name}! ☀️ Garmi mein fit rahein! {gym} mein Summer offer chal raha hai. Details ke liye reply karein FEES.'},
+ {title:'Monsoon offer',text:'Hi {name}! 🌧️ Baarish mein bhi workout nahi rukega! {gym} ka Monsoon offer: limited seats. FREE trial ke liye reply karein TRIAL.'},
+ {title:'Diwali offer',text:'Hi {name}! 🪔 Diwali ki shubhkamnayein! {gym} mein Diwali special membership offer. Mithai ka load utariye hamare saath! Reply karein FEES.'},
+ {title:'Holi offer',text:'Hi {name}! 🎨 Holi mubarak! Rang bhi, fitness bhi. {gym} mein Holi special offer. Reply karein TRIAL.'},
+ {title:'Independence Day',text:'Hi {name}! 🇮🇳 Swatantrata Diwas par {gym} ka special offer. Aaj hi join karein, reply karein FEES.'}];
 const DMSG='Hello {name}, this is a friendly reminder from HR FITNESS. Your gym fee of {fee} was due on {due}. Please pay when you can. Thank you!';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -102,10 +108,10 @@ function demo(){
  const leads=[{id:'l1',name:'Karan Malhotra',phone:'9812300001',source:'WhatsApp',status:'New',trial:'',notes:'Asked about monthly fees',created:r(-1)},
   {id:'l2',name:'Pooja Nair',phone:'9812300002',source:'Instagram',status:'Trial Booked',trial:r(1),notes:'Wants weight loss plan',created:r(-2)},
   {id:'l3',name:'Sameer Khan',phone:'9812300003',source:'Walk-in',status:'Contacted',trial:'',notes:'Will decide this week',created:r(-4)}];
- return{members,plans,payments,att,workout,leads,cc:'91',msg:DMSG};
+ return fix({members,plans,payments,att,workout,leads,cc:'91',msg:DMSG});
 }
 function valid(d){return d&&Array.isArray(d.members)&&Array.isArray(d.plans)&&Array.isArray(d.payments)&&d.att&&typeof d.att==='object'&&d.workout&&typeof d.workout==='object'}
-function fix(d){d.leads=Array.isArray(d.leads)?d.leads:[];d.cc=d.cc||'91';d.msg=d.msg||DMSG;DAYS.forEach(x=>{if(!Array.isArray(d.workout[x]))d.workout[x]=[]});return d}
+function fix(d){d.offers=Array.isArray(d.offers)?d.offers:DEFOFF.map(o=>Object.assign({id:uid()},o));d.leads=Array.isArray(d.leads)?d.leads:[];d.cc=d.cc||'91';d.msg=d.msg||DMSG;DAYS.forEach(x=>{if(!Array.isArray(d.workout[x]))d.workout[x]=[]});return d}
 function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(valid(d))return fix(d)}}catch(e){}return demo()}
 function save(quiet){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save. Phone storage may be full.');return false}
  if(!quiet&&SY.url){SY.dirty=true;sySave();syLater()}return true}
@@ -145,6 +151,7 @@ function vHome(){
  ${st('Fees Pending',pend.length,money(pend.reduce((a,m)=>a+Number(m.fee),0)))}${st("Today's Attendance",pa,'of '+S.members.length+' members')}
  ${st('Needs Owner',S.leads.filter(l=>l.status==='Needs Owner').length,'customers waiting')}${st('Follow-ups Due',S.leads.filter(l=>l.fuDue).length,'tap WhatsApp')}${st('New Leads',S.leads.filter(l=>l.status==='New').length,'to contact')}${st('Trials Booked',S.leads.filter(l=>l.status==='Trial Booked').length,'upcoming')}
  ${st('Monthly Collection',money(coll),'This month','red')}</div>
+ <h3>⚠️ Needs your attention</h3>${S.leads.filter(l=>l.status==='Needs Owner'||l.fuDue).slice(0,6).map(l=>`<div class="card"><div class="row"><b>${esc(l.name)}</b><span class="bd ${l.status==='Needs Owner'?'p':'w'}">${l.status==='Needs Owner'?'Needs Owner':'Follow-up due'}</span></div><small>📞 ${esc(l.phone)}${l.msg?'<br>💬 '+esc(l.msg):''}${l.notes?'<br>'+esc(l.notes):''}</small><div class="btns"><button class="btn g s" onclick="waL('${l.id}')">WhatsApp</button><a class="btn o s" style="text-decoration:none" href="tel:${esc(l.phone)}">Call</a><button class="btn s" onclick="doneL('${l.id}')">Done</button></div></div>`).join('')||'<div class="empty">Koi pending nahi 🎉</div>'}
  <h3>Fees to collect</h3>${pend.slice(0,5).map(m=>`<div class="card"><div class="row"><div><b>${esc(m.name)}</b><br><small>Due ${fd(m.due)} · ${money(m.fee)}</small></div>
  <button class="btn g s" onclick="wa('${m.id}')">WhatsApp</button></div></div>`).join('')||'<div class="empty">No pending fees 🎉</div>'}
  <h3>Today's workout (${DAYS[(new Date().getDay()+6)%7]})</h3><div class="card">${w.map(e=>`<div class="row" style="padding:4px 0"><span>${esc(e.ex)}</span><small>${esc(e.sets)} × ${esc(e.reps)}</small></div>`).join('')||'<span class="mut">Rest day</span>'}</div>`;
@@ -162,7 +169,7 @@ function vLeads(){
  return `<div class="chips">${['all'].concat(LST).map(f=>`<button class="${LF===f?'on':''}" onclick="LF='${f}';render()">${f==='all'?'All':f}</button>`).join('')}</div>`+
  (l.map(x=>`<div class="card"><div class="row"><b>${esc(x.name)}</b><span class="bd ${cls(x.status)}">${x.status}</span></div>
  <small>📞 ${esc(x.phone)} · ${esc(x.source)}${x.trial?'<br>Trial: '+fd(x.trial):''}${x.notes?'<br>'+esc(x.notes):''}${x.msg?'<br>💬 '+esc(x.msg):''}${x.fuDue?'<br><b style="color:#f5a623">⏰ Follow-up due</b>':''}</small>
- <div class="btns"><button class="btn s" onclick="lform('${x.id}')">Edit</button><button class="btn g s" onclick="waL('${x.id}')">WhatsApp</button><a class="btn o s" style="text-decoration:none" href="tel:${esc(x.phone)}">Call</a>${x.status!=='Joined'?`<button class="btn o s" onclick="mform(null,'${x.id}')">Make Member</button>`:''}<button class="btn d s" onclick="delL('${x.id}')">Delete</button></div></div>`).join('')||'<div class="empty">No leads here</div>')}
+ <div class="btns"><button class="btn s" onclick="lform('${x.id}')">Edit</button><button class="btn g s" onclick="waL('${x.id}')">WhatsApp</button><a class="btn o s" style="text-decoration:none" href="tel:${esc(x.phone)}">Call</a>${x.status==='Needs Owner'||x.fuDue?`<button class="btn s" onclick="doneL('${x.id}')">Done</button>`:''}${x.status!=='Joined'?`<button class="btn o s" onclick="mform(null,'${x.id}')">Make Member</button>`:''}<button class="btn d s" onclick="delL('${x.id}')">Delete</button></div></div>`).join('')||'<div class="empty">No leads here</div>')}
 function lform(id){const l=id?S.leads.find(x=>x.id===id):null;if(id&&!l)return;
  modal(`<h3>${l?'Edit':'Add'} Lead</h3><label>Name</label><input id="l_n" class="in" value="${esc(l&&l.name)}">
  <label>Phone (WhatsApp)</label><input id="l_p" class="in" type="tel" value="${esc(l&&l.phone)}">
@@ -269,8 +276,8 @@ function tog(id){const a=S.att[ATD]||[],i=a.indexOf(id);if(i>=0)a.splice(i,1);el
 
 /* ---------- MORE ---------- */
 function vMore(){
- const sg=[['plans','Plans'],['work','Workout'],['bak','Backup'],['set','Settings']];
- return `<div class="seg">${sg.map(s=>`<button class="${SEG===s[0]?'on':''}" onclick="seg('${s[0]}')">${s[1]}</button>`).join('')}</div>`+({plans:vPlans,work:vWork,bak:vBak,set:vSet})[SEG]();
+ const sg=[['plans','Plans'],['work','Workout'],['off','Offers'],['bak','Backup'],['set','Settings']];
+ return `<div class="seg">${sg.map(s=>`<button class="${SEG===s[0]?'on':''}" onclick="seg('${s[0]}')">${s[1]}</button>`).join('')}</div>`+({plans:vPlans,work:vWork,off:vOff,bak:vBak,set:vSet})[SEG]();
 }
 /* Plans */
 function vPlans(){return `<button class="btn w" style="margin:0 0 12px" onclick="pform()">+ Add Plan (custom)</button>`+S.plans.map(p=>`<div class="card"><div class="row"><b>${esc(p.name)}</b><b>${money(p.fee)}</b></div><small>${p.months} month(s) · ${S.members.filter(m=>m.pid===p.id).length} members</small>
@@ -329,6 +336,21 @@ function inst(){if(DP){DP.prompt();DP=null}else toast('Chrome menu (⋮) > Insta
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});
 window.addEventListener('error',()=>toast('Something went wrong. Please try again.'));
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+function doneL(id){const l=S.leads.find(x=>x.id===id);if(!l)return;l.status='Contacted';l.fuDue=false;l.stage='';save();render();toast('Marked as handled')}
+/* ---------- OFFERS (season-wise templates, one-tap sending) ---------- */
+let OQ=null;
+function vOff(){return `<p class="mut">Season-wise offer messages. Bhejte waqt har person ke liye WhatsApp khulega aur aap Send dabate ho (free).</p><button class="btn w" style="margin:0 0 12px" onclick="oform()">+ New Offer</button>`+S.offers.map(o=>`<div class="card"><b>${esc(o.title)}</b><p class="mut" style="margin:6px 0">${esc(o.text)}</p><div class="btns"><button class="btn g s" onclick="osend('${o.id}')">Send</button><button class="btn s" onclick="oform('${o.id}')">Edit</button><button class="btn d s" onclick="delO('${o.id}')">Delete</button></div></div>`).join('')}
+function oform(id){const o=id?S.offers.find(x=>x.id===id):null;modal(`<h3>${o?'Edit':'New'} Offer</h3><label>Title</label><input id="o_t" class="in" value="${esc(o&&o.title)}"><label>Message ({name} = customer name, {gym} = gym name)</label><textarea id="o_x" class="in" style="min-height:140px">${esc(o&&o.text)}</textarea><div class="btns"><button class="btn" onclick="saveO('${id||''}')">Save</button><button class="btn o" onclick="closeModal()">Cancel</button></div>`)}
+function saveO(id){const t=val('o_t'),x=val('o_x');if(!t||!x)return toast('Title aur message likhiye');if(id)Object.assign(S.offers.find(o=>o.id===id),{title:t,text:x});else S.offers.push({id:uid(),title:t,text:x});if(save()){closeModal();render();toast('Offer saved')}}
+function delO(id){ask('Delete offer?','This template will be deleted.','Delete',()=>{S.offers=S.offers.filter(o=>o.id!==id);save();render()},{danger:1})}
+function audience(k){const L=S.leads.filter(l=>!['Joined','Lost'].includes(l.status)).map(l=>({n:l.name==='WhatsApp lead'?'':l.name,p:l.phone})),M=S.members.map(m=>({n:m.name,p:m.phone}));
+ return k==='leads'?L:k==='members'?M:k==='pend'?S.members.filter(pending).map(m=>({n:m.name,p:m.phone})):L.concat(M)}
+function osend(id){modal(`<h3>Kisko bhejna hai?</h3><div class="btns" style="flex-direction:column">${[['leads','Active leads'],['members','Sabhi members'],['pend','Fees pending members'],['all','Leads + Members']].map(a=>`<button class="btn o" onclick="ostart('${id}','${a[0]}')">${a[1]} (${audience(a[0]).length})</button>`).join('')}<button class="btn d" onclick="closeModal()">Cancel</button></div>`)}
+function ostart(id,k){const o=S.offers.find(x=>x.id===id),L=audience(k);if(!o||!L.length){closeModal();return toast('Koi contact nahi mila')}OQ={o:o,L:L,i:0};ostep()}
+function ostep(){const q=OQ;if(!q)return;if(q.i>=q.L.length){closeModal();OQ=null;return toast('Sab ho gaya ✅')}
+ const p=q.L[q.i];modal(`<h3>Sending ${q.i+1} of ${q.L.length}</h3><p><b>${esc(p.n||'Customer')}</b><br><small>${esc(p.p)}</small></p><div class="btns" style="flex-direction:column"><button class="btn g" onclick="oopen()">Open WhatsApp</button><button class="btn" onclick="onext()">Next →</button><button class="btn d" onclick="closeModal();OQ=null">Stop</button></div>`)}
+function oopen(){const q=OQ,p=q.L[q.i];let ph=String(p.p).replace(/\D/g,'').replace(/^0+/,'');if(ph.length<=10)ph=S.cc+ph;const msg=q.o.text.replace(/{name}/g,(p.n||'friend').split(' ')[0]).replace(/{gym}/g,'HR FITNESS');window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank')}
+function onext(){OQ.i++;ostep()}
 /* ---------- ADMIN PIN ---------- */
 const PK='hrfit_pin';
 let LK={mode:'enter',buf:'',first:'',cancel:false};
