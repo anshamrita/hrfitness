@@ -141,16 +141,17 @@ const pending=m=>m.due<=today();
 const badge=m=>pending(m)?'<span class="bd p">Pending</span>':'<span class="bd g">Paid</span>';
 
 /* ---------- DASHBOARD ---------- */
-const st=(l,v,s,c)=>`<div class="card stat ${c||''}"><small>${l}</small><b>${v}</b><i>${s||'&nbsp;'}</i></div>`;
+const st=(l,v,s,c,go)=>`<div class="card stat ${c||''}" ${go?`onclick="${go}" style="cursor:pointer"`:''}><small>${l}</small><b>${v}</b><i>${s||'&nbsp;'}</i></div>`;
 function vHome(){
  const t=today(),pend=S.members.filter(pending).sort((a,b)=>a.due.localeCompare(b.due));
  const coll=sum(S.payments.filter(p=>p.date.startsWith(t.slice(0,7))));
  const pa=(S.att[t]||[]).filter(id=>S.members.some(m=>m.id===id)).length;
  const w=S.workout[DAYS[(new Date().getDay()+6)%7]]||[];
- return `<div class="grid">${st('Total Members',S.members.length)}${st('Active Members',S.members.length-pend.length,'Fees paid')}
- ${st('Fees Pending',pend.length,money(pend.reduce((a,m)=>a+Number(m.fee),0)))}${st("Today's Attendance",pa,'of '+S.members.length+' members')}
- ${st('Needs Owner',S.leads.filter(l=>l.status==='Needs Owner').length,'customers waiting')}${st('Follow-ups Due',S.leads.filter(l=>l.fuDue).length,'tap WhatsApp')}${st('New Leads',S.leads.filter(l=>l.status==='New').length,'to contact')}${st('Trials Booked',S.leads.filter(l=>l.status==='Trial Booked').length,'upcoming')}
- ${st('Monthly Collection',money(coll),'This month','red')}</div>
+ return `<div class="grid">${st('Total Members',S.members.length,'','',"goM()")}${st('Active Members',S.members.length-pend.length,'Fees paid','',"goF('paid')")}
+ ${st('Fees Pending',pend.length,money(pend.reduce((a,m)=>a+Number(m.fee),0)),'',"goF('pending')")}${st("Today's Attendance",pa,'of '+S.members.length+' members','',"ATD=today();go('att')")}
+ ${st('Needs Owner',S.leads.filter(l=>l.status==='Needs Owner').length,'customers waiting','',"goL('Needs Owner')")}${st('Follow-ups Due',S.leads.filter(l=>l.fuDue).length,'tap to see','',"goL('followup')")}${st('New Leads',S.leads.filter(l=>l.status==='New').length,'to contact','',"goL('New')")}${st('Trials Booked',S.leads.filter(l=>l.status==='Trial Booked').length,'tap to see','',"goL('Trial Booked')")}
+ ${st('Monthly Collection',money(coll),'This month','red',"goF('all')")}</div>
+ <h3>📅 Upcoming trials (${S.leads.filter(l=>l.status==='Trial Booked').length})</h3>${S.leads.filter(l=>l.status==='Trial Booked').sort((a,b)=>(a.trial||'9999').localeCompare(b.trial||'9999')).map(l=>`<div class="card"><div class="row"><b>${esc(l.name)}</b><span class="bd w">${l.trial?fd(l.trial):'Date: see notes'}</span></div><small>📞 ${esc(l.phone)}${l.notes?'<br>'+esc(l.notes):''}</small><div class="btns"><button class="btn g s" onclick="waL('${l.id}')">WhatsApp</button><a class="btn o s" style="text-decoration:none" href="tel:${esc(l.phone)}">Call</a><button class="btn s" onclick="mform(null,'${l.id}')">Make Member</button></div></div>`).join('')||'<div class="empty">Abhi koi trial booked nahi</div>'}
  <h3>⚠️ Needs your attention</h3>${S.leads.filter(l=>l.status==='Needs Owner'||l.fuDue).slice(0,6).map(l=>`<div class="card"><div class="row"><b>${esc(l.name)}</b><span class="bd ${l.status==='Needs Owner'?'p':'w'}">${l.status==='Needs Owner'?'Needs Owner':'Follow-up due'}</span></div><small>📞 ${esc(l.phone)}${l.msg?'<br>💬 '+esc(l.msg):''}${l.notes?'<br>'+esc(l.notes):''}</small><div class="btns"><button class="btn g s" onclick="waL('${l.id}')">WhatsApp</button><a class="btn o s" style="text-decoration:none" href="tel:${esc(l.phone)}">Call</a><button class="btn s" onclick="doneL('${l.id}')">Done</button></div></div>`).join('')||'<div class="empty">Koi pending nahi 🎉</div>'}
  <h3>Fees to collect</h3>${pend.slice(0,5).map(m=>`<div class="card"><div class="row"><div><b>${esc(m.name)}</b><br><small>Due ${fd(m.due)} · ${money(m.fee)}</small></div>
  <button class="btn g s" onclick="wa('${m.id}')">WhatsApp</button></div></div>`).join('')||'<div class="empty">No pending fees 🎉</div>'}
@@ -164,9 +165,9 @@ function vMem(){
  return ch+(MSEG==='lead'?vLeads():`<input id="q" class="in" placeholder="🔍 Search name or phone" oninput="mlist()"><div id="ml"></div>`)}
 /* ---------- LEADS ---------- */
 function vLeads(){
- const l=S.leads.filter(x=>LF==='all'||x.status===LF).sort((a,b)=>b.created.localeCompare(a.created));
+ const l=S.leads.filter(x=>LF==='all'||(LF==='followup'?x.fuDue:x.status===LF)).sort((a,b)=>b.created.localeCompare(a.created));
  const cls=x=>x==='Joined'?'g':x==='Lost'?'x':x==='Needs Owner'?'p':'w';
- return `<div class="chips">${['all'].concat(LST).map(f=>`<button class="${LF===f?'on':''}" onclick="LF='${f}';render()">${f==='all'?'All':f}</button>`).join('')}</div>`+
+ return `<div class="chips">${['all'].concat(LST,['followup']).map(f=>`<button class="${LF===f?'on':''}" onclick="LF='${f}';render()">${f==='all'?'All':f==='followup'?'Follow-up due':f}</button>`).join('')}</div>`+
  (l.map(x=>`<div class="card"><div class="row"><b>${esc(x.name)}</b><span class="bd ${cls(x.status)}">${x.status}</span></div>
  <small>📞 ${esc(x.phone)} · ${esc(x.source)}${x.trial?'<br>Trial: '+fd(x.trial):''}${x.notes?'<br>'+esc(x.notes):''}${x.msg?'<br>💬 '+esc(x.msg):''}${x.fuDue?'<br><b style="color:#f5a623">⏰ Follow-up due</b>':''}</small>
  <div class="btns"><button class="btn s" onclick="lform('${x.id}')">Edit</button><button class="btn g s" onclick="waL('${x.id}')">WhatsApp</button><a class="btn o s" style="text-decoration:none" href="tel:${esc(x.phone)}">Call</a>${x.status==='Needs Owner'||x.fuDue?`<button class="btn s" onclick="doneL('${x.id}')">Done</button>`:''}${x.status!=='Joined'?`<button class="btn o s" onclick="mform(null,'${x.id}')">Make Member</button>`:''}<button class="btn d s" onclick="delL('${x.id}')">Delete</button></div></div>`).join('')||'<div class="empty">No leads here</div>')}
@@ -186,7 +187,7 @@ function saveL(id){const n=val('l_n'),p=val('l_p'),d=$('#l_d').value,dg=p.replac
 function delL(id){const l=S.leads.find(x=>x.id===id);if(!l)return;ask('Delete lead?','Delete '+l.name+'?','Delete',()=>{S.leads=S.leads.filter(x=>x.id!==id);save();render()},{danger:1})}
 function waL(id){const l=S.leads.find(x=>x.id===id);if(!l)return;
  let p=String(l.phone).replace(/\D/g,'').replace(/^0+/,'');if(p.length<=10)p=S.cc+p;
- const w=window.open('https://wa.me/'+p+'?text='+encodeURIComponent(l.status==='Needs Owner'?'':LMSG.replace(/{name}/g,l.name)),'_blank');
+ const w=window.open('https://wa.me/'+p+'?text='+encodeURIComponent(waMsg(l)),'_blank');
  if(!w)return toast('Could not open WhatsApp');let ch=false;if(l.status==='New'){l.status='Contacted';ch=true}if(l.fuDue){l.fuDue=false;ch=true}if(ch){save();render()}}
 function mlist(){
  const q=($('#q').value||'').toLowerCase().trim();
@@ -336,6 +337,13 @@ function inst(){if(DP){DP.prompt();DP=null}else toast('Chrome menu (⋮) > Insta
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});
 window.addEventListener('error',()=>toast('Something went wrong. Please try again.'));
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+function goL(f){LF=f;MSEG='lead';go('mem')}
+function goM(){MSEG='mem';go('mem')}
+function goF(f){FILT=f;go('fee')}
+function waMsg(l){const n=(l.name&&l.name!=='WhatsApp lead'?l.name:'').split(' ')[0]||'friend';
+ if(l.status==='Needs Owner')return '';
+ if(l.status==='Trial Booked')return 'Hello '+n+', aapka FREE trial HR FITNESS mein'+(l.trial?' '+fd(l.trial)+' ko':'')+' confirm hai. Hum aapka intezaar karenge! 💪';
+ return LMSG.replace(/{name}/g,n)}
 function doneL(id){const l=S.leads.find(x=>x.id===id);if(!l)return;l.status='Contacted';l.fuDue=false;l.stage='';save();render();toast('Marked as handled')}
 /* ---------- OFFERS (season-wise templates, one-tap sending) ---------- */
 let OQ=null;
