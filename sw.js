@@ -1,4 +1,4 @@
-const CACHE = 'hr-fitness-v1';
+const CACHE = 'hr-fitness-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -13,16 +13,13 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Open from cache first (works offline), refresh the cache in the background
+// Network first (always latest version), cache is only the offline fallback
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(cached => {
-      const net = fetch(e.request).then(res => {
-        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
-        return res;
-      }).catch(() => cached || caches.match('./index.html'));
-      return cached || net;
-    })
+    fetch(e.request).then(res => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      return res;
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(c => c || caches.match('./index.html')))
   );
 });
