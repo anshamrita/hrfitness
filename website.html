@@ -103,10 +103,10 @@ footer{background:#050505;text-align:center;padding:50px 20px 110px;color:var(--
 const CFG={
  name:'HR FITNESS',
  tagline:'Build strength. Burn fat. Boost your confidence with expert trainers and a powerful environment.',
- whatsapp:'+91 83199 50446',            /* owner WhatsApp: country code + number, no + or spaces */
- phoneShow:'+91 83199 50446',
- address:'312 jiwaji nagar, Suresh nagar colony, Thatipur, Gwalior, Madhya Pradesh 474011 ',
- hours:[['Monday - Saturday','5:30 AM - 10:00 PM'],['Sunday','CLOSED']],
+ whatsapp:'15556682600',            /* owner WhatsApp: country code + number, no + or spaces */
+ phoneShow:'+1 555 668 2600',
+ address:'Your gym address, City',
+ hours:[['Monday - Saturday','5:30 AM - 10:00 PM'],['Sunday','6:00 AM - 12:00 PM']],
  ticker:['Strength','Cardio','Weight loss','Muscle gain','Yoga','Zumba','Personal training'],
  aboutTitle:'More than a gym. A family.',
  aboutText:'We built this place for people who want real results. Modern machines, a clean and motivating space, and trainers who care about your progress from day one. Whether you are a beginner or an athlete, you will feel at home here.',
@@ -143,7 +143,7 @@ $('#rev').innerHTML=CFG.reviews.map((r,i)=>`<div class="${i?'':'on'}"><q>${esc(r
 $('#faq').innerHTML=CFG.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 $('#addr').textContent=CFG.address;$('#hours').innerHTML=CFG.hours.map(h=>`<div class="row"><span>${esc(h[0])}</span><b>${esc(h[1])}</b></div>`).join('');
 $('#map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CFG.address);
-$('#foot').innerHTML='© '+new Date().getFullYear()+' '+esc(CFG.name)+' · Call <a href="tel:+'+CFG.whatsapp+'">'+esc(CFG.phoneShow)+'</a>';
+$('#foot').innerHTML='© '+new Date().getFullYear()+' '+esc(CFG.name)+' · Call <a href="tel:+'+CFG.phoneShow.replace(/\D/g,'')+'">'+esc(CFG.phoneShow)+'</a>';
 $('#wa').href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent('Hello '+CFG.name+', I want to know about your gym plans.');
 function tog(c){$('#links').classList.toggle('on',c?false:undefined)}
 function lb(g){const e=$('#lb');e.style.backgroundImage=`url("${g}")`;e.style.display='block'}
