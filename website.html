@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HR FITNESS - Premium Gym</title>
+<title>The Royal Fitness Club - Premium Gym</title>
 <meta name="description" content="Premium gym with expert trainers, modern equipment and a FREE trial. Book on WhatsApp.">
 <meta name="theme-color" content="#E50914">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,12 +101,12 @@ footer{background:#050505;text-align:center;padding:50px 20px 110px;color:var(--
 <script>
 /* ======== EDIT ONLY THIS BLOCK (text + photo file names) ======== */
 const CFG={
- name:'HR FITNESS',
+ name:'The Royal Fitness Club',
  tagline:'Build strength. Burn fat. Boost your confidence with expert trainers and a powerful environment.',
  whatsapp:'15556682600',            /* owner WhatsApp: country code + number, no + or spaces */
  phoneShow:'+1 555 668 2600',
- address:'312 jiwaji nagar, suresh nagar colony, Gwalior, Madhya Pradesh, 474011',
- hours:[['Monday - Saturday','5:30 AM - 10:00 PM'],['Sunday', 'CLOSED']],
+ address:'1st Floor, Batasiya Plaza, HDFC Bank, 261, Thatipur, Gwalior, Madhya Pradesh 474011',
+ hours:[['Monday - Saturday','5:30 AM - 12:00 PM, 4:00 PM - 10:00 PM'],['Sunday','Closed']],
  ticker:['Strength','Cardio','Weight loss','Muscle gain','Yoga','Zumba','Personal training'],
  aboutTitle:'More than a gym. A family.',
  aboutText:'We built this place for people who want real results. Modern machines, a clean and motivating space, and trainers who care about your progress from day one. Whether you are a beginner or an athlete, you will feel at home here.',
@@ -120,16 +120,16 @@ const CFG={
  faq:[['Is the first trial really free?','Yes. Book a free session, visit the gym and meet our trainers. No payment needed.'],['Do I need experience?','Not at all. Our trainers guide beginners step by step.'],['Can I freeze or change my plan?','Please talk to us on WhatsApp. We will help you.'],['What should I bring?','Comfortable clothes, sports shoes, a towel and a water bottle.']],
  img:{hero:'hero.jpg',about:'about.jpg',why:'why.jpg',trainers:'trainers.jpg',plans:'plans.jpg',trial:'cta.jpg'},
  gallery:['g1.jpg','g2.jpg','g3.jpg','g4.jpg','g5.jpg','g6.jpg'],
- leadUrl:'https://script.google.com/macros/s/AKfycbxZUfWdbccLp2b6m9uTHZfchcw1Q_L8bcDrjETOJDtYEHP5PffnfiQ5P5mkHvo2pY4G/exec',   /* optional: Apps Script Web App URL (sends leads into the gym app) */
- leadKey:'leadkey2026x'    /* optional: LEAD_KEY from Code.gs */
+ leadUrl:'',   /* optional: Apps Script Web App URL (sends leads into the gym app) */
+ leadKey:''    /* optional: LEAD_KEY from Code.gs */
 };
 /* ================================================================= */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const im=s=>s?`style='--img:url("${esc(s)}")'`:'';
 let PLAN='';
 document.title=CFG.name+' - Premium Gym';
-const lg=esc(CFG.name).replace(/^(\S+)/,'<b>$1</b>');$('#logo').innerHTML=lg;$('#flogo').innerHTML=lg;
-$('#kick').textContent='Premium fitness club';$('#h1').innerHTML=esc(CFG.name).replace(/^(\S+)/,'<span>$1</span>')+'<br>Train. Transform.';$('#tag').textContent=CFG.tagline;
+const lg=esc(CFG.name).replace(/^(The\s+\S+|\S+)/i,'<b>$1</b>');$('#logo').innerHTML=lg;$('#flogo').innerHTML=lg;
+$('#kick').textContent='Premium fitness club';$('#h1').innerHTML=esc(CFG.name).replace(/^(The\s+\S+|\S+)/i,'<span>$1</span>')+'<br>Train. Transform.';$('#tag').textContent=CFG.tagline;
 $('#tk').innerHTML=[...CFG.ticker,...CFG.ticker,...CFG.ticker,...CFG.ticker].map(t=>`<span>${esc(t)} ✦</span>`).join('');
 $('#abH').textContent=CFG.aboutTitle;$('#abP').textContent=CFG.aboutText;
 $('#stats').innerHTML=CFG.stats.map(s=>`<div><b data-n="${s[0]}" data-s="${s[2]}">0</b><small>${esc(s[1])}</small></div>`).join('');

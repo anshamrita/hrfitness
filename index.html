@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>HR FITNESS</title>
+<title>The Royal Fitness Club</title>
 <meta name="theme-color" content="#E50914">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -49,7 +49,7 @@ small,.mut{color:var(--m)}h3{margin:16px 0 8px}
 </style>
 </head>
 <body>
-<header><div class="logo"><b>HR</b> FITNESS</div><div><span id="cl"></span><span id="title"></span></div></header>
+<header><div class="logo" style="font-size:14px"><b>THE ROYAL</b> FITNESS CLUB</div><div><span id="cl"></span><span id="title"></span></div></header>
 <main></main>
 <button class="btn fab" id="fab" style="display:none" onclick="mform()">+ Add Member</button>
 <nav>
@@ -64,18 +64,18 @@ small,.mut{color:var(--m)}h3{margin:16px 0 8px}
 <div id="toast"></div>
 <div id="lock"></div>
 <script>
-const KEY='hrfit_v1',$=s=>document.querySelector(s);
+const KEY='royal_v1',$=s=>document.querySelector(s);
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const LST=['Needs Owner','New','Contacted','Trial Booked','Joined','Lost'],LSRC=['WhatsApp','Walk-in','Website','Instagram','Referral','Other'];
-const LMSG='Hello {name}, thanks for your interest in HR FITNESS! 💪 We would love to see you at the gym. Come for a free trial session. Reply here to book your slot.';
+const LMSG='Hello {name}, thanks for your interest in The Royal Fitness Club! 💪 We would love to see you at the gym. Come for a free trial session. Reply here to book your slot.';
 const DEFOFF=[{title:'New Year offer',text:'Hi {name}! 🎉 Naye saal mein nayi fitness! {gym} mein New Year special: sabhi plans par discount. Aaj hi FREE trial book karein, bas reply karein TRIAL.'},
  {title:'Summer special',text:'Hi {name}! ☀️ Garmi mein fit rahein! {gym} mein Summer offer chal raha hai. Details ke liye reply karein FEES.'},
  {title:'Monsoon offer',text:'Hi {name}! 🌧️ Baarish mein bhi workout nahi rukega! {gym} ka Monsoon offer: limited seats. FREE trial ke liye reply karein TRIAL.'},
  {title:'Diwali offer',text:'Hi {name}! 🪔 Diwali ki shubhkamnayein! {gym} mein Diwali special membership offer. Mithai ka load utariye hamare saath! Reply karein FEES.'},
  {title:'Holi offer',text:'Hi {name}! 🎨 Holi mubarak! Rang bhi, fitness bhi. {gym} mein Holi special offer. Reply karein TRIAL.'},
  {title:'Independence Day',text:'Hi {name}! 🇮🇳 Swatantrata Diwas par {gym} ka special offer. Aaj hi join karein, reply karein FEES.'}];
-const DMSG='Hello {name}, this is a friendly reminder from HR FITNESS. Your gym fee of {fee} was due on {due}. Please pay when you can. Thank you!';
+const DMSG='Hello {name}, this is a friendly reminder from The Royal Fitness Club. Your gym fee of {fee} was due on {due}. Please pay when you can. Thank you!';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -116,7 +116,7 @@ function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r
 function save(quiet){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save. Phone storage may be full.');return false}
  if(!quiet&&SY.url){SY.dirty=true;sySave();syLater()}return true}
 
-const SK='hrfit_sync';
+const SK='royal_sync';
 let SY=(()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}})();
 let NAV=[],MSEG='mem',LF='all',LEADFROM=null,syBusy=false,syTimer=null,syAsk=false,syHold=0,syErr='',CG=null,CB=null,EXITING=false,CN=null;
 let S=load(),T='home',FILT='all',SEG='plans',ATD=today(),DP=null;
@@ -318,7 +318,7 @@ function vBak(){
  <input type="file" id="imp" accept=".json,application/json" hidden onchange="imp(this)"></div>
  <div class="card"><b>Danger zone</b><button class="btn d w" onclick="resetDemo()">Reset to demo data</button><button class="btn d w" onclick="clearAll()">Delete all members & payments</button></div>`}
 function exp(){try{const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');
- a.href=URL.createObjectURL(b);a.download='hr-fitness-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Backup saved in Downloads')}catch(e){toast('Backup failed')}}
+ a.href=URL.createObjectURL(b);a.download='royal-fitness-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Backup saved in Downloads')}catch(e){toast('Backup failed')}}
 function imp(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onerror=()=>toast('Could not read the file');
  r.onload=()=>{try{const d=JSON.parse(r.result);if(!valid(d))throw 0;
@@ -331,7 +331,7 @@ function vSet(){return `<div class="card"><b>WhatsApp reminder</b><br><label>Cou
  <label>Message ({name}, {fee}, {due} are filled automatically)</label><textarea id="s_m" class="in">${esc(S.msg)}</textarea>
  <button class="btn w" onclick="saveSet()">Save Settings</button><button class="btn o w" onclick="$('#s_m').value=DMSG">Use default message</button></div>
  <div class="card"><b>Admin PIN</b><p class="mut">Only the owner with the PIN can open this app.</p><button class="btn w" onclick="showLock('old',true)">Change PIN</button><button class="btn o w" onclick="showLock('enter',false)">Lock now</button></div>
- <div class="card"><b>Install app</b><p class="mut">Add HR FITNESS to your home screen.</p><button class="btn w" onclick="inst()">Install App</button></div>`}
+ <div class="card"><b>Install app</b><p class="mut">Add The Royal Fitness Club to your home screen.</p><button class="btn w" onclick="inst()">Install App</button></div>`}
 function saveSet(){const c=val('s_c').replace(/\D/g,''),m=val('s_m');if(!c)return toast('Enter country code');if(!m)return toast('Message cannot be empty');S.cc=c;S.msg=m;if(save())toast('Settings saved')}
 function inst(){if(DP){DP.prompt();DP=null}else toast('Chrome menu (⋮) > Install app / Add to Home screen')}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});
@@ -342,7 +342,7 @@ function goM(){MSEG='mem';go('mem')}
 function goF(f){FILT=f;go('fee')}
 function waMsg(l){const n=(l.name&&l.name!=='WhatsApp lead'?l.name:'').split(' ')[0]||'friend';
  if(l.status==='Needs Owner')return '';
- if(l.status==='Trial Booked')return 'Hello '+n+', aapka FREE trial HR FITNESS mein'+(l.trial?' '+fd(l.trial)+' ko':'')+' confirm hai. Hum aapka intezaar karenge! 💪';
+ if(l.status==='Trial Booked')return 'Hello '+n+', aapka FREE trial The Royal Fitness Club mein'+(l.trial?' '+fd(l.trial)+' ko':'')+' confirm hai. Hum aapka intezaar karenge! 💪';
  return LMSG.replace(/{name}/g,n)}
 function doneL(id){const l=S.leads.find(x=>x.id===id);if(!l)return;l.status='Contacted';l.fuDue=false;l.stage='';save();render();toast('Marked as handled')}
 /* ---------- OFFERS (season-wise templates, one-tap sending) ---------- */
@@ -357,17 +357,17 @@ function osend(id){modal(`<h3>Kisko bhejna hai?</h3><div class="btns" style="fle
 function ostart(id,k){const o=S.offers.find(x=>x.id===id),L=audience(k);if(!o||!L.length){closeModal();return toast('Koi contact nahi mila')}OQ={o:o,L:L,i:0};ostep()}
 function ostep(){const q=OQ;if(!q)return;if(q.i>=q.L.length){closeModal();OQ=null;return toast('Sab ho gaya ✅')}
  const p=q.L[q.i];modal(`<h3>Sending ${q.i+1} of ${q.L.length}</h3><p><b>${esc(p.n||'Customer')}</b><br><small>${esc(p.p)}</small></p><div class="btns" style="flex-direction:column"><button class="btn g" onclick="oopen()">Open WhatsApp</button><button class="btn" onclick="onext()">Next →</button><button class="btn d" onclick="closeModal();OQ=null">Stop</button></div>`)}
-function oopen(){const q=OQ,p=q.L[q.i];let ph=String(p.p).replace(/\D/g,'').replace(/^0+/,'');if(ph.length<=10)ph=S.cc+ph;const msg=q.o.text.replace(/{name}/g,(p.n||'friend').split(' ')[0]).replace(/{gym}/g,'HR FITNESS');window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank')}
+function oopen(){const q=OQ,p=q.L[q.i];let ph=String(p.p).replace(/\D/g,'').replace(/^0+/,'');if(ph.length<=10)ph=S.cc+ph;const msg=q.o.text.replace(/{name}/g,(p.n||'friend').split(' ')[0]).replace(/{gym}/g,'The Royal Fitness Club');window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank')}
 function onext(){OQ.i++;ostep()}
 /* ---------- ADMIN PIN ---------- */
-const PK='hrfit_pin';
+const PK='royal_pin';
 let LK={mode:'enter',buf:'',first:'',cancel:false};
 const getPin=()=>{try{return localStorage.getItem(PK)}catch(e){return null}};
 async function hp(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hrfit'+p));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+btoa('hrfit'+p)}}
 function showLock(mode,cancel){if(mode!=='create'&&!getPin())mode='create';LK={mode,buf:'',first:'',cancel:!!cancel};$('#lock').style.display='flex';drawLock()}
 function drawLock(msg){
  const t={enter:'Enter PIN',create:'Create 4-digit PIN',confirm:'Confirm PIN',old:'Enter current PIN'}[LK.mode];
- $('#lock').innerHTML=`<div class="logo" style="font-size:28px"><b>HR</b> FITNESS</div><h3>${t}</h3><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<LK.buf.length?'f':''}"></i>`).join('')}</div>
+ $('#lock').innerHTML=`<div class="logo" style="font-size:24px;text-align:center"><b>THE ROYAL</b><br>FITNESS CLUB</div><h3>${t}</h3><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<LK.buf.length?'f':''}"></i>`).join('')}</div>
  <div style="color:#ff6b72;min-height:22px">${msg||''}</div>
  <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="kp('${n}')">${n}</button>`).join('')}<button onclick="kp('x')" style="font-size:14px">${LK.cancel?'Cancel':''}</button><button onclick="kp('0')">0</button><button onclick="kp('b')">⌫</button></div>
  ${LK.mode==='enter'?'<p class="mut" style="font-size:12px;text-align:center;max-width:270px">Forgot PIN? Clear Chrome site data for this app. This erases data, so restore from your backup file.</p>':''}`}
