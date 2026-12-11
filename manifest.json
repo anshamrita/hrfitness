@@ -1,6 +1,6 @@
 {
-  "name": "HR FITNESS",
-  "short_name": "HR FITNESS",
+  "name": "The Royal Fitness Club",
+  "short_name": "Royal Fitness",
   "description": "Gym management app for members, fees, attendance and workouts",
   "id": "./index.html",
   "start_url": "./index.html",
