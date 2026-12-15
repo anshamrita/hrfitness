@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RBL Fitness Club</title>
+<title>IRON PUMP Fitness Club</title>
 <meta name="theme-color" content="#E50914">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -49,7 +49,7 @@ small,.mut{color:var(--m)}h3{margin:16px 0 8px}
 </style>
 </head>
 <body>
-<header><div class="logo" style="font-size:14px"><b>RBL</b> FITNESS CLUB</div><div><span id="cl"></span><span id="title"></span></div></header>
+<header><div class="logo" style="font-size:14px"><b>IRON PUMP</b> FITNESS CLUB</div><div><span id="cl"></span><span id="title"></span></div></header>
 <main></main>
 <button class="btn fab" id="fab" style="display:none" onclick="mform()">+ Add Member</button>
 <nav>
@@ -367,7 +367,7 @@ async function hp(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEn
 function showLock(mode,cancel){if(mode!=='create'&&!getPin())mode='create';LK={mode,buf:'',first:'',cancel:!!cancel};$('#lock').style.display='flex';drawLock()}
 function drawLock(msg){
  const t={enter:'Enter PIN',create:'Create 4-digit PIN',confirm:'Confirm PIN',old:'Enter current PIN'}[LK.mode];
- $('#lock').innerHTML=`<div class="logo" style="font-size:24px;text-align:center"><b>RBL</b><br>FITNESS CLUB</div><h3>${t}</h3><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<LK.buf.length?'f':''}"></i>`).join('')}</div>
+ $('#lock').innerHTML=`<div class="logo" style="font-size:24px;text-align:center"><b>IRON PUMP</b><br>FITNESS CLUB</div><h3>${t}</h3><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<LK.buf.length?'f':''}"></i>`).join('')}</div>
  <div style="color:#ff6b72;min-height:22px">${msg||''}</div>
  <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="kp('${n}')">${n}</button>`).join('')}<button onclick="kp('x')" style="font-size:14px">${LK.cancel?'Cancel':''}</button><button onclick="kp('0')">0</button><button onclick="kp('b')">⌫</button></div>
  ${LK.mode==='enter'?'<p class="mut" style="font-size:12px;text-align:center;max-width:270px">Forgot PIN? Clear Chrome site data for this app. This erases data, so restore from your backup file.</p>':''}`}
